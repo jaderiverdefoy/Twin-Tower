@@ -101,6 +101,13 @@ const nextConfig: NextConfig = {
       { source: "/rooms/:slug", destination: "/stay/:slug", permanent: true },
       { source: "/blog", destination: "/post", permanent: true },
       { source: "/blog/:slug", destination: "/post/:slug", permanent: true },
+      // The original Wix site used different slugs. Keep those inbound links
+      // alive so old search results and bookmarks reach the matching page.
+      // /contact already exists at the same path, so it needs no redirect.
+      { source: "/terms-and-conditions", destination: "/terms", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/dine-and-drink", destination: "/dining", permanent: true },
+      { source: "/the-hotel", destination: "/hotel", permanent: true },
     ];
   },
 };
