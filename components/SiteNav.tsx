@@ -93,22 +93,10 @@ export default function SiteNav() {
             aria-label="Twin Towers by Defoy — home"
             className="group flex items-center"
           >
-            <Image
-              src="/images/logo-defoy.webp"
-              alt="Defoy"
-              title="Defoy"
-              width={96}
-              height={86}
-              priority
-              fetchPriority="high"
-              className={cn(
-                "h-10 w-auto transition-[filter] duration-500 md:h-12",
-                overHero && "drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]",
-              )}
-            />
+            <BrandLockup light={overHero} />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-8 xl:flex" aria-label="Primary">
             {nav.map((item) => {
               const active = pathname === item.href;
               return (
@@ -147,7 +135,7 @@ export default function SiteNav() {
               className={cn(
                 "site-nav-cta btn !py-3 !px-5",
                 pathname === "/contact"
-                  ? "hidden lg:invisible lg:pointer-events-none lg:inline-flex"
+                  ? "hidden xl:invisible xl:pointer-events-none xl:inline-flex"
                   : "hidden sm:inline-flex",
                 overHero ? "!border-paper/70 !text-paper" : "btn-clay",
               )}
@@ -159,7 +147,7 @@ export default function SiteNav() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="site-hamburger group relative h-11 w-11 lg:hidden"
+              className="site-hamburger group relative h-11 w-11 xl:hidden"
               aria-label="Open menu"
               aria-expanded={open}
             >
@@ -182,14 +170,7 @@ export default function SiteNav() {
             transition={{ duration: 0.75, ease: EASE }}
           >
             <div className="shell flex h-[68px] items-center justify-between md:h-[80px]">
-              <Image
-                src="/images/logo-defoy.webp"
-                alt="Defoy"
-                title="Defoy"
-                width={96}
-                height={86}
-                className="h-10 w-auto md:h-12"
-              />
+              <BrandLockup light invertLogo />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -261,6 +242,53 @@ export default function SiteNav() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function BrandLockup({
+  light = false,
+  invertLogo = false,
+}: {
+  light?: boolean;
+  invertLogo?: boolean;
+}) {
+  return (
+    <span className="flex items-center gap-2.5 md:gap-3">
+      <span
+        className={cn(
+          "font-display text-[1.1rem] font-semibold leading-none tracking-[-0.04em] md:text-[1.25rem] xl:text-[1.35rem]",
+          light ? "text-paper" : "text-ink",
+        )}
+      >
+        Twin Towers
+      </span>
+      <span
+        className={cn(
+          "font-display text-[0.8rem] font-medium leading-none tracking-[0.02em] md:text-[0.9rem]",
+          light ? "text-paper/75" : "text-ink/55",
+        )}
+      >
+        by
+      </span>
+      <Image
+        src="/images/logo-defoy.webp"
+        alt="Defoy"
+        title="Defoy"
+        width={96}
+        height={86}
+        priority
+        fetchPriority="high"
+        className={cn(
+          "h-7 w-auto -translate-y-0.5 md:h-8 md:-translate-y-[3px] xl:h-10 xl:-translate-y-1",
+          invertLogo
+            ? ""
+            : light
+              ? "drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]"
+              : "transition-[filter] duration-500",
+        )}
+        style={invertLogo ? { filter: "brightness(0) invert(1)" } : undefined}
+      />
+    </span>
   );
 }
 
