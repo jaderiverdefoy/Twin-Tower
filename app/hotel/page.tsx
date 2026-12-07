@@ -175,9 +175,6 @@ export default function HotelPage() {
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="absolute inset-0 h-full w-full reveal-media object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] hover:scale-[1.04]"
                 />
-                <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-deep/70 to-transparent p-4 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-ivory/90">
-                  {name === "exterior" ? "The two towers" : name === "facade" ? "The shared roof" : "The lawn"}
-                </figcaption>
               </figure>
             ))}
           </div>

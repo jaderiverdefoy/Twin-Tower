@@ -39,8 +39,6 @@ const CARDS = [
   {
     src: shots[0].src,
     alt: shots[0].alt,
-    label: "The house",
-    caption: "Against the pines",
     left: "0%",
     top: "2%",
     width: "48%",
@@ -53,8 +51,6 @@ const CARDS = [
   {
     src: shots[1].src,
     alt: shots[1].alt,
-    label: "From the balcony",
-    caption: "The lawn from above",
     left: "52%",
     top: "2%",
     width: "48%",
@@ -67,8 +63,6 @@ const CARDS = [
   {
     src: shots[2].src,
     alt: shots[2].alt,
-    label: "The twin towers",
-    caption: "Timber and brick",
     left: "0%",
     top: "35%",
     width: "48%",
@@ -81,8 +75,6 @@ const CARDS = [
   {
     src: shots[3].src,
     alt: shots[3].alt,
-    label: "The lawn",
-    caption: "Rope chairs and valley",
     left: "52%",
     top: "35%",
     width: "48%",
@@ -95,8 +87,6 @@ const CARDS = [
   {
     src: shots[4].src,
     alt: shots[4].alt,
-    label: "The kitchen",
-    caption: "Wood fire and calm",
     left: "0%",
     top: "68%",
     width: "48%",
@@ -109,8 +99,6 @@ const CARDS = [
   {
     src: shots[5].src,
     alt: shots[5].alt,
-    label: "The lounge",
-    caption: "Warm lighting",
     left: "52%",
     top: "68%",
     width: "48%",
@@ -173,14 +161,6 @@ function FanCard({
             className="absolute inset-0 h-full w-full reveal-media object-cover"
           />
           <span className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-ivory/10" />
-          <span className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-deep/85 via-deep/30 to-transparent p-4 pt-14">
-            <span className="block text-[0.8rem] font-semibold leading-snug text-ivory">
-              {card.label}
-            </span>
-            <span className="mt-0.5 block truncate text-[0.58rem] font-medium uppercase tracking-[0.14em] text-ivory/70">
-              {card.caption}
-            </span>
-          </span>
         </div>
       </motion.figure>
     </div>
@@ -304,21 +284,6 @@ export default function Estate() {
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <span
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-transparent"
-                aria-hidden="true"
-              />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-                <span className="block text-[0.9rem] font-semibold leading-snug text-ivory">
-                  {c.label}
-                </span>
-                <span className="mt-1 block truncate text-[0.58rem] font-medium uppercase tracking-[0.14em] text-ivory/70">
-                  {c.caption}
-                </span>
-              </span>
-              <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-deep/80 px-2.5 py-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.16em] text-ivory/85">
-                {String(i + 1).padStart(2, "0")} / {String(CARDS.length).padStart(2, "0")}
-              </span>
             </div>
           </figure>
         ))}

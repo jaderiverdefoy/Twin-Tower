@@ -39,7 +39,8 @@ export function useAutoRotate(
   );
 
   useEffect(() => {
-    if (reduce || paused || length < 2) return;
+    // `interval` of 0 opts out of the timer entirely (manual-only carousels).
+    if (!interval || reduce || paused || length < 2) return;
     const id = window.setInterval(() => {
       // A manual change just happened — skip this beat.
       if (performance.now() - lastChange.current < interval * 0.55) return;
