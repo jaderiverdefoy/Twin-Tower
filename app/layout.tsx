@@ -31,6 +31,10 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: "Twin Towers by Defoy",
   authors: [{ name: "Defoy Hotels & Resorts" }],
+  // Google Search Console — HTML-file token is hosted at
+  // /googleeb47d71c8469d746.html; the meta tag below is the same token for
+  // the "HTML tag" verification method.
+  verification: { google: "eb47d71c8469d746" },
   keywords: [
     "Twin Towers by Defoy",
     "Pahalgam resort",
