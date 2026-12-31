@@ -90,7 +90,10 @@ export default async function PostPage({
             "@type": "BlogPosting",
             headline: post.title,
             description: post.excerpt,
-            image: post.seo?.ogImage || post.heroImage || post.image,
+            image:
+              post.seo?.ogImage ||
+              (typeof post.heroImage === "string" ? post.heroImage : post.heroImage.src) ||
+              (typeof post.image === "string" ? post.image : post.image.src),
             datePublished: post.publishedAt,
             dateModified: post.publishedAt,
             author: {
@@ -164,28 +167,42 @@ export default async function PostPage({
             {post.portableBody ? (
               <PostBody value={post.portableBody} />
             ) : (
-              post.body?.map((para, i) => (
-                <div key={i}>
-                  <p
-                    className={`text-[1.05rem] leading-[1.85] text-ink/75 ${
-                      i === 0 ? "dropcap" : "mt-6"
-                    }`}
-                    data-reveal
-                  >
-                    {para}
-                  </p>
-                  {i === 1 && post.quote ? (
-                    <blockquote
-                      className="my-12 border-l border-clay pl-6 md:pl-8"
+              <>
+                <figure className="my-10 overflow-hidden" data-reveal="zoom">
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    title={post.imageAlt}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 768px) 68ch, 100vw"
+                    className="reveal-media h-auto w-full object-cover"
+                    priority
+                  />
+                </figure>
+                {post.body?.map((para, i) => (
+                  <div key={i}>
+                    <p
+                      className={`text-[1.05rem] leading-[1.85] text-ink/75 ${
+                        i === 0 ? "dropcap" : "mt-6"
+                      }`}
                       data-reveal
                     >
-                      <p className="font-display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.03em] text-ink">
-                        “{post.quote}”
-                      </p>
-                    </blockquote>
-                  ) : null}
-                </div>
-              ))
+                      {para}
+                    </p>
+                    {i === 1 && post.quote ? (
+                      <blockquote
+                        className="my-12 border-l border-clay pl-6 md:pl-8"
+                        data-reveal
+                      >
+                        <p className="font-display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.03em] text-ink">
+                          “{post.quote}”
+                        </p>
+                      </blockquote>
+                    ) : null}
+                  </div>
+                ))}
+              </>
             )}
 
             <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6">
